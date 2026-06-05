@@ -1,0 +1,93 @@
+{
+    "$__mpe_config_新建Pipeline5": {
+        "$__mpe_code": {
+            "prefix": "",
+            "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1779096920469,
+            "isModifiedExternally": false,
+            "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\resource\\base\\pipeline\\stages\\返回村庄界面.json",
+            "savedViewport": {
+                "x": 54,
+                "y": 27,
+                "zoom": 0.87
+            },
+            "filename": "新建Pipeline5",
+            "version": "v1.5.3"
+        }
+    },
+    "切换账号前在村庄界面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1006,
+                    561,
+                    268,
+                    157
+                ],
+                "template": [
+                    "世界地图.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.8
+                ]
+            }
+        },
+        "post_wait_freezes": 3000,
+        "focus": {
+            "Node.Recognition.Starting": {
+                "content": "当前找图：世界地图.png",
+                "display": "log"
+            },
+            "Node.Recognition.Succeeded": {
+                "content": "回到村庄",
+                "display": "log"
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 637,
+                "y": 114
+            }
+        }
+    },
+    "回到村庄执行切换账号": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    6,
+                    585,
+                    125,
+                    128
+                ],
+                "template": [
+                    "回家.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "pre_wait_freezes": 500,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    42,
+                    626,
+                    41,
+                    51
+                ]
+            }
+        },
+        "next": [
+            "切换账号前在村庄界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 304,
+                "y": 116
+            }
+        }
+    }
+}

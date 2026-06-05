@@ -1,0 +1,9 @@
+{
+    "task": [
+        {
+            "name": "关闭游戏",
+            "entry": "CloseGame",
+            "group": ["daily"]
+        }
+    ]
+}

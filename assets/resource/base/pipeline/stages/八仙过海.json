@@ -1,0 +1,462 @@
+{
+    "$__mpe_config_新建Pipeline3": {
+        "$__mpe_code": {
+            "prefix": "",
+            "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1779086436715,
+            "isModifiedExternally": false,
+            "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\resource\\base\\pipeline\\stages\\八仙过海.json",
+            "savedViewport": {
+                "x": 97,
+                "y": 52,
+                "zoom": 0.35
+            },
+            "filename": "新建Pipeline3",
+            "version": "v1.5.3"
+        }
+    },
+    "八仙过海_次数条确定路由": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    359,
+                    351,
+                    554,
+                    283
+                ],
+                "template": [
+                    "绿色确定.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "timeout": 3000,
+        "next": [
+            "八仙过海_次数条确定"
+        ],
+        "on_error": [
+            "八仙过海_碾压关闭"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2438,
+                "y": 273
+            }
+        }
+    },
+    "八仙过海_备用": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    968,
+                    238,
+                    163,
+                    227
+                ],
+                "template": [
+                    "右边.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1029,
+                    320,
+                    22,
+                    38
+                ]
+            }
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "八仙过海_次数",
+            "八仙过海_关闭"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1181,
+                "y": 1083
+            }
+        }
+    },
+    "$__mpe_external_扫荡关卡_结束_新建Pipeline3": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2243,
+                "y": 1398
+            }
+        }
+    },
+    "$__mpe_external_扫荡关卡_调度下一关_新建Pipeline3": {
+        "$__mpe_code": {
+            "position": {
+                "x": 2265,
+                "y": 1173
+            }
+        }
+    },
+    "八仙过海_开始挑战": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    692,
+                    495,
+                    446,
+                    168
+                ],
+                "template": [
+                    "八仙-开始挑战.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    900,
+                    547,
+                    173,
+                    62
+                ]
+            }
+        },
+        "next": [
+            "八仙过海_次数条-滑头"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1351,
+                "y": 149
+            }
+        }
+    },
+    "八仙过海_次数条-滑头": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    373,
+                    284,
+                    604,
+                    283
+                ],
+                "template": [
+                    "次数条-滑头.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "pre_wait_freezes": 500,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin_offset": [
+                    16,
+                    13,
+                    -35,
+                    -30
+                ],
+                "end_offset": [
+                    [
+                        620,
+                        3,
+                        11,
+                        0
+                    ]
+                ]
+            }
+        },
+        "next": [
+            "八仙过海_次数条确定"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1737,
+                "y": 98
+            }
+        }
+    },
+    "八仙过海_碾压关闭": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    892,
+                    73,
+                    303,
+                    350
+                ],
+                "template": [
+                    "普通叉.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "repeat": 5,
+        "repeat_delay": 200,
+        "post_wait_freezes": 500,
+        "next": [
+            "八仙过海_起点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2379,
+                "y": -295
+            }
+        }
+    },
+    "八仙过海_昼": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    968,
+                    238,
+                    163,
+                    227
+                ],
+                "template": [
+                    "右边.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1029,
+                    320,
+                    22,
+                    38
+                ]
+            }
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "八仙过海_次数",
+            "八仙过海_备用"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 875,
+                "y": 894
+            }
+        }
+    },
+    "八仙过海_夜": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    968,
+                    238,
+                    163,
+                    227
+                ],
+                "template": [
+                    "右边.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1030,
+                    319,
+                    19,
+                    35
+                ]
+            }
+        },
+        "post_wait_freezes": 500,
+        "next": [
+            "八仙过海_次数",
+            "八仙过海_昼"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 581,
+                "y": 588
+            }
+        }
+    },
+    "八仙过海_次数": {
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    250,
+                    92,
+                    281,
+                    49
+                ],
+                "expected": [
+                    ".*[1-9].*"
+                ]
+            }
+        },
+        "next": [
+            "八仙过海_开始挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1090,
+                "y": 478
+            }
+        }
+    },
+    "八仙过海_起点": {
+        "next": [
+            "八仙过海_次数",
+            "八仙过海_夜"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 311,
+                "y": 380
+            }
+        }
+    },
+    "八仙过海_页面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    161,
+                    67,
+                    98,
+                    97
+                ],
+                "template": [
+                    "规则.png"
+                ]
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "八仙过海_起点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -95,
+                "y": 137
+            }
+        }
+    },
+    "八仙过海_关闭": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1176,
+                    6,
+                    102,
+                    88
+                ],
+                "template": [
+                    "普通叉.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "八仙过海_检查是否返回到地图"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1582,
+                "y": 1135
+            }
+        }
+    },
+    "八仙过海_扫荡开始": {
+        "next": [
+            "八仙过海_页面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -421,
+                "y": 218
+            }
+        }
+    },
+    "八仙过海_检查是否返回到地图": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    990,
+                    577,
+                    285,
+                    136
+                ],
+                "template": [
+                    "世界地图.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "扫荡关卡_调度下一关"
+        ],
+        "on_error": [
+            "扫荡关卡_结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1925,
+                "y": 1124
+            }
+        }
+    },
+    "八仙过海_次数条确定": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    359,
+                    351,
+                    554,
+                    283
+                ],
+                "template": [
+                    "绿色确定.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 1500,
+        "timeout": 10000,
+        "next": [
+            "八仙过海_碾压关闭",
+            "八仙过海_次数条确定路由"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 2088,
+                "y": 118
+            }
+        }
+    }
+}

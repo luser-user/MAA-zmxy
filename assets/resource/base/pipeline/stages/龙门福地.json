@@ -1,0 +1,403 @@
+{
+    "$__mpe_config_新建Pipeline5": {
+        "$__mpe_code": {
+            "prefix": "",
+            "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1780402348071,
+            "isModifiedExternally": false,
+            "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base\\pipeline\\stages\\龙门福地.json",
+            "filename": "新建Pipeline5",
+            "version": "v1.5.3"
+        }
+    },
+    "$__mpe_external_扫荡关卡_结束_新建Pipeline5": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1497,
+                "y": 1232
+            }
+        }
+    },
+    "$__mpe_external_扫荡关卡_调度下一关_新建Pipeline5": {
+        "$__mpe_code": {
+            "position": {
+                "x": 1466,
+                "y": 1120
+            }
+        }
+    },
+    "龙门福地_上滑": {
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    738,
+                    254,
+                    50,
+                    54
+                ],
+                "end": [
+                    [
+                        655,
+                        532,
+                        43,
+                        36
+                    ]
+                ]
+            }
+        },
+        "next": [
+            "龙门福地_关卡-起点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 901,
+                "y": -435
+            }
+        }
+    },
+    "龙门福地_关卡-起点": {
+        "next": [
+            "龙门福地_魔蝎追击",
+            "龙门福地_逃脱追击",
+            "龙门福地_备用节点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -166,
+                "y": 514
+            }
+        }
+    },
+    "龙门福地_关闭关卡": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1176,
+                    6,
+                    102,
+                    88
+                ],
+                "template": [
+                    "普通叉.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "龙门福地_检查是否返回到地图"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 681,
+                "y": 794
+            }
+        }
+    },
+    "龙门福地_关闭碾压完成": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1009,
+                    133,
+                    150,
+                    129
+                ],
+                "template": [
+                    "普通叉.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "repeat": 5,
+        "next": [
+            "龙门福地_确认关闭碾压"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1251,
+                "y": 309
+            }
+        }
+    },
+    "龙门福地_备用节点": {
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    618,
+                    389,
+                    100,
+                    31
+                ],
+                "expected": [
+                    "0"
+                ]
+            }
+        },
+        "next": [
+            "龙门福地_关闭关卡"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 365,
+                "y": 741
+            }
+        }
+    },
+    "龙门福地_开始挑战": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    397,
+                    401,
+                    786,
+                    307
+                ],
+                "template": [
+                    "开始挑战.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "pre_wait_freezes": 200,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    38,
+                    17,
+                    -60,
+                    -48
+                ]
+            }
+        },
+        "next": [
+            "龙门福地_碾压确定"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 704,
+                "y": 299
+            }
+        }
+    },
+    "龙门福地_扫荡关卡开始": {
+        "next": [
+            "龙门福地_碾压",
+            "龙门福地_攻略"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -936,
+                "y": 554
+            }
+        }
+    },
+    "龙门福地_攻略": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    2,
+                    0,
+                    228,
+                    119
+                ],
+                "template": [
+                    "攻略.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "龙门福地_关卡-起点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -548,
+                "y": 669
+            }
+        }
+    },
+    "龙门福地_检查是否返回到地图": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    990,
+                    577,
+                    285,
+                    136
+                ],
+                "template": [
+                    "世界地图.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "扫荡关卡_调度下一关"
+        ],
+        "on_error": [
+            "扫荡关卡_结束"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1110,
+                "y": 1029
+            }
+        }
+    },
+    "龙门福地_确认关闭碾压": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": [
+                    "文字-每日.png"
+                ]
+            }
+        },
+        "pre_delay": 1000,
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "龙门福地_上滑"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1525,
+                "y": 327
+            }
+        }
+    },
+    "龙门福地_碾压": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    4,
+                    235,
+                    114
+                ],
+                "template": [
+                    "碾压.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "龙门福地_关卡-起点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -551,
+                "y": 265
+            }
+        }
+    },
+    "龙门福地_碾压确定": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    359,
+                    351,
+                    554,
+                    283
+                ],
+                "template": [
+                    "绿色确定.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "pre_wait_freezes": 200,
+        "action": {
+            "type": "Click"
+        },
+        "post_wait_freezes": 200,
+        "next": [
+            "龙门福地_关闭碾压完成"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 994,
+                "y": 289
+            }
+        }
+    },
+    "龙门福地_逃脱追击": {
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    618,
+                    389,
+                    100,
+                    31
+                ],
+                "expected": [
+                    ".*[1-5].*"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "龙门福地_开始挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 360,
+                "y": 452
+            }
+        }
+    },
+    "龙门福地_魔蝎追击": {
+        "max_hit": 2,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    619,
+                    287,
+                    105,
+                    36
+                ],
+                "expected": [
+                    ".*[1-5].*"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "龙门福地_开始挑战"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 412,
+                "y": 148
+            }
+        }
+    }
+}

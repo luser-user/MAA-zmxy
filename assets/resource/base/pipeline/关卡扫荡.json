@@ -1,0 +1,75 @@
+{
+    "选择扫荡关卡": {
+        "next": [
+            "扫荡任务开始前的等待"
+        ],
+        "focus": {
+            "Node.Action.Starting": {
+                "content": "扫荡关卡：兼容旧入口，先前往天庭",
+                "display": "log"
+            }
+        }
+    },
+    "扫荡关卡_开始": {
+        "next": [
+            "扫荡任务开始前的等待"
+        ],
+        "focus": {
+            "Node.Action.Starting": {
+                "content": "扫荡关卡：先前往天庭",
+                "display": "log"
+            }
+        }
+    },
+    "扫荡关卡_初始化调度": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "stage_sweep_dispatch",
+                "custom_action_param": {
+                    "mode": "start"
+                }
+            }
+        },
+        "next": [
+            "扫荡关卡_结束"
+        ],
+        "focus": {
+            "Node.Action.Starting": {
+                "content": "扫荡关卡：已进入天庭，初始化调度",
+                "display": "log"
+            }
+        }
+    },
+    "扫荡关卡_调度下一关": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "stage_sweep_dispatch",
+                "custom_action_param": {
+                    "mode": "next"
+                }
+            }
+        },
+        "next": [
+            "扫荡关卡_结束"
+        ],
+        "focus": {
+            "Node.Action.Starting": {
+                "content": "扫荡关卡：调度下一关",
+                "display": "log"
+            }
+        }
+    },
+    "扫荡关卡_结束": {
+        "next": [
+            "回到村庄执行切换账号"
+        ],
+        "focus": {
+            "Node.Action.Starting": {
+                "content": "扫荡关卡：任务结束",
+                "display": "log"
+            }
+        }
+    }
+}

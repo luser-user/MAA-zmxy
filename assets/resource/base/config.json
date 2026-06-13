@@ -1,28 +1,31 @@
 {
-  "file": {
-    "exclude": [
-      "node_modules",
-      ".git",
-      "dist",
-      "build"
-    ],
-    "extensions": [
-      ".json",
-      ".jsonc"
-    ]
-  },
-  "log": {
-    "dir": "E:\\MAA-ZMXY\\MaaPipelineExtremer-windows-amd64\\MaaPipelineExtremer-windows-amd64\\logs",
-    "level": "INFO",
-    "push_to_client": true
-  },
-  "maafw": {
-    "enabled": true,
-    "lib_dir": "E:\\MAA-ZMXY\\MaaPipelineExtremer-windows-amd64\\MaaPipelineExtremer-windows-amd64\\resources\\maafw\\bin",
-    "resource_dir": "E:\\MAA-ZMXY\\MaaPipelineExtremer-windows-amd64\\MaaPipelineExtremer-windows-amd64\\resources\\resource"
-  },
-  "server": {
-    "host": "localhost",
-    "port": 9066
-  }
+    "server": {
+        "port": 9066,
+        "host": "localhost"
+    },
+    "file": {
+        "root": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base",
+        "exclude": [
+            "node_modules",
+            ".git",
+            "dist",
+            "build"
+        ],
+        "extensions": [
+            ".json",
+            ".jsonc"
+        ],
+        "max_depth": 10,
+        "max_files": 10000
+    },
+    "log": {
+        "level": "DEBUG",
+        "dir": "E:\\MAA-ZMXY\\MaaPipelineExtremer-windows-amd64\\MaaPipelineExtremer-windows-amd64\\logs",
+        "push_to_client": true
+    },
+    "maafw": {
+        "enabled": true,
+        "lib_dir": "E:\\MAA-ZMXY\\MaaPipelineExtremer-windows-amd64\\MaaPipelineExtremer-windows-amd64\\resources\\maafw\\bin",
+        "resource_dir": "E:\\MAA-ZMXY\\MaaPipelineExtremer-windows-amd64\\MaaPipelineExtremer-windows-amd64\\resources\\resource"
+    }
 }

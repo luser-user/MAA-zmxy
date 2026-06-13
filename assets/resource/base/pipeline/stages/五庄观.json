@@ -3,173 +3,256 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1779082004225,
+            "lastSyncTime": 1781343396274,
             "isModifiedExternally": false,
-            "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\resource\\base\\pipeline\\stages\\五庄观.json",
+            "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base\\pipeline\\stages\\五庄观.json",
             "savedViewport": {
-                "x": -195,
-                "y": 214,
-                "zoom": 0.49
+                "x": 1235,
+                "y": -52,
+                "zoom": 0.72
             },
             "filename": "新建Pipeline3",
-            "version": "v1.5.3"
+            "version": "v1.6.1"
         }
     },
-    "五庄观_不使用祝福": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    323,
-                    550,
-                    292,
-                    130
-                ],
-                "template": [
-                    "不使用祝福.png"
-                ]
-            }
-        },
-        "pre_wait_freezes": 500,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    420,
-                    592,
-                    40,
-                    48
-                ]
-            }
-        },
-        "next": [
-            "五庄观_关闭碾压完成"
-        ],
+    "$__mpe_external_通用_开始挑战_新建Pipeline3": {
         "$__mpe_code": {
             "position": {
-                "x": 1849,
-                "y": 351
+                "x": 1326,
+                "y": 184
             }
         }
     },
-    "五庄观_关闭碾压完成": {
+    "五庄观_五庄观厢房": {
+        "max_hit": 2,
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    1009,
-                    133,
-                    150,
-                    129
-                ],
-                "template": [
-                    "普通叉.png"
-                ],
-                "green_mask": true
+                "all_of": [
+                    {
+                        "lower": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ],
+                        "recognition": "ColorMatch",
+                        "roi": [
+                            619,
+                            491,
+                            103,
+                            33
+                        ],
+                        "upper": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ]
+                    },
+                    {
+                        "expected": [
+                            ".*[1-5].*"
+                        ],
+                        "recognition": "OCR",
+                        "roi": [
+                            619,
+                            491,
+                            103,
+                            33
+                        ]
+                    }
+                ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "repeat": 5,
         "next": [
-            "五庄观_确认关闭碾压"
+            "五庄观_开始挑战_校验"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1916,
-                "y": -172
+                "x": 355,
+                "y": 578
             }
         }
     },
-    "五庄观_开始挑战": {
+    "五庄观_五庄观后院": {
+        "max_hit": 2,
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    397,
-                    401,
-                    786,
-                    307
-                ],
-                "template": [
-                    "开始挑战.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "pre_wait_freezes": 200,
-        "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    38,
-                    17,
-                    -60,
-                    -48
+                "all_of": [
+                    {
+                        "lower": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ],
+                        "recognition": "ColorMatch",
+                        "roi": [
+                            618,
+                            389,
+                            100,
+                            31
+                        ],
+                        "upper": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ]
+                    },
+                    {
+                        "expected": [
+                            ".*[1-5].*"
+                        ],
+                        "recognition": "OCR",
+                        "roi": [
+                            618,
+                            389,
+                            100,
+                            31
+                        ]
+                    }
                 ]
             }
         },
-        "post_wait_freezes": 500,
+        "action": {
+            "type": "Click"
+        },
         "next": [
-            "五庄观_次数条",
-            "五庄观_开始挑战_检查路由"
+            "五庄观_开始挑战_校验"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 708,
-                "y": -51
+                "x": 336,
+                "y": 308
             }
         }
     },
-    "五庄观_次数条": {
+    "五庄观_五庄观外院": {
+        "max_hit": 2,
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "And",
             "param": {
-                "roi": [
-                    373,
-                    284,
-                    604,
-                    283
-                ],
-                "template": [
-                    "次数条-滑头.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "pre_wait_freezes": 200,
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin_offset": [
-                    17,
-                    14,
-                    -36,
-                    -34
-                ],
-                "end": [
-                    [
-                        1117,
-                        437,
-                        66,
-                        21
-                    ]
+                "all_of": [
+                    {
+                        "lower": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ],
+                        "recognition": "ColorMatch",
+                        "roi": [
+                            618,
+                            591,
+                            102,
+                            37
+                        ],
+                        "upper": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ]
+                    },
+                    {
+                        "expected": [
+                            ".*[1-5].*"
+                        ],
+                        "recognition": "OCR",
+                        "roi": [
+                            618,
+                            591,
+                            102,
+                            37
+                        ]
+                    }
                 ]
             }
         },
+        "action": {
+            "type": "Click"
+        },
         "next": [
-            "五庄观_碾压确定"
+            "五庄观_开始挑战_校验"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1026,
-                "y": 80
+                "x": 358,
+                "y": 875
+            }
+        }
+    },
+    "五庄观_五庄观大殿": {
+        "max_hit": 2,
+        "recognition": {
+            "type": "And",
+            "param": {
+                "all_of": [
+                    {
+                        "lower": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ],
+                        "recognition": "ColorMatch",
+                        "roi": [
+                            619,
+                            287,
+                            105,
+                            36
+                        ],
+                        "upper": [
+                            [
+                                207,
+                                130,
+                                73
+                            ]
+                        ]
+                    },
+                    {
+                        "expected": [
+                            ".*[1-5].*"
+                        ],
+                        "recognition": "OCR",
+                        "roi": [
+                            619,
+                            287,
+                            105,
+                            36
+                        ]
+                    }
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "五庄观_开始挑战_校验"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 347,
+                "y": 33
             }
         }
     },
     "五庄观_关卡-起点": {
-        "timeout": 10000,
+        "timeout": 5000,
         "next": [
             "五庄观_五庄观大殿",
             "五庄观_五庄观后院",
@@ -186,119 +269,151 @@
             }
         }
     },
-    "五庄观_五庄观后院": {
-        "max_hit": 2,
+    "五庄观_关闭关卡": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    618,
-                    389,
-                    100,
-                    31
-                ],
-                "expected": [
-                    ".*[1-5].*"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "next": [
-            "五庄观_开始挑战"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 362,
-                "y": 310
-            }
-        }
-    },
-    "五庄观_五庄观外院": {
-        "max_hit": 2,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    618,
-                    591,
+                    1176,
+                    6,
                     102,
-                    37
+                    88
                 ],
-                "expected": [
-                    ".*[1-5].*"
-                ]
+                "template": [
+                    "public/普通叉.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
             "type": "Click"
         },
         "next": [
-            "五庄观_开始挑战"
+            "五庄观_检查是否返回到地图",
+            "[JumpBack]五庄观_关闭关卡_校验"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 358,
-                "y": 875
+                "x": 364,
+                "y": 1229
             }
         }
     },
-    "五庄观_五庄观大殿": {
-        "max_hit": 2,
+    "五庄观_关闭关卡_校验": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    619,
-                    287,
-                    105,
-                    36
+                    1176,
+                    6,
+                    102,
+                    88
                 ],
-                "expected": [
-                    ".*[1-5].*"
-                ]
+                "template": [
+                    "public/普通叉.png"
+                ],
+                "green_mask": true
             }
         },
         "action": {
             "type": "Click"
         },
-        "next": [
-            "五庄观_开始挑战"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 347,
-                "y": 33
+                "x": 800,
+                "y": 1631
             }
         }
     },
-    "五庄观_五庄观厢房": {
-        "max_hit": 2,
+    "五庄观_开始挑战_校验": {
         "recognition": {
-            "type": "OCR",
+            "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    619,
-                    491,
-                    103,
-                    33
+                    397,
+                    401,
+                    786,
+                    307
                 ],
-                "expected": [
-                    ".*[1-5].*"
+                "template": [
+                    "Stage_Sweep/开始挑战.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.9
                 ]
             }
         },
-        "action": {
-            "type": "Click"
-        },
         "next": [
-            "五庄观_开始挑战"
+            "[JumpBack]通用_开始挑战",
+            "五庄观_关卡-起点"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 355,
-                "y": 578
+                "x": 824,
+                "y": 75
+            }
+        }
+    },
+    "五庄观_扫荡关卡开始": {
+        "next": [
+            "进入五庄观"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -1362,
+                "y": 517
+            }
+        }
+    },
+    "五庄观_攻略": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    2,
+                    0,
+                    228,
+                    119
+                ],
+                "template": [
+                    "Stage_Sweep/攻略.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "timeout": 5000,
+        "next": [
+            "五庄观_关卡-起点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -563,
+                "y": 600
+            }
+        }
+    },
+    "五庄观_检查是否返回到地图": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    990,
+                    577,
+                    285,
+                    136
+                ],
+                "template": [
+                    "public/世界地图.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "timeout": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": 937,
+                "y": 1213
             }
         }
     },
@@ -313,7 +428,7 @@
                     114
                 ],
                 "template": [
-                    "碾压.png"
+                    "Stage_Sweep/碾压.png"
                 ],
                 "green_mask": true
             }
@@ -329,225 +444,67 @@
             }
         }
     },
-    "五庄观_关闭关卡": {
+    "进入五庄观": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1176,
-                    6,
-                    102,
-                    88
+                    968,
+                    0,
+                    311,
+                    639
                 ],
                 "template": [
-                    "普通叉.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "next": [
-            "五庄观_检查是否返回到地图"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 707,
-                "y": 972
-            }
-        }
-    },
-    "五庄观_扫荡关卡开始": {
-        "next": [
-            "五庄观_碾压",
-            "五庄观_攻略"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -936,
-                "y": 554
-            }
-        }
-    },
-    "五庄观_确认关闭碾压": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "template": [
-                    "文字-每日.png"
+                    "stages/五庄观_备用.png"
                 ]
             }
         },
-        "pre_delay": 1000,
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target": [
+                    1157,
+                    186,
+                    44,
+                    46
+                ]
+            }
         },
         "next": [
-            "五庄观_关卡-起点"
+            "五庄观_碾压",
+            "五庄观_攻略",
+            "[JumpBack]进入五庄观_校验"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1386,
-                "y": 604
+                "x": -1039,
+                "y": 449
             }
         }
     },
-    "五庄观_检查是否返回到地图": {
+    "进入五庄观_校验": {
         "recognition": {
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    990,
-                    577,
-                    285,
-                    136
-                ],
-                "template": [
-                    "世界地图.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "timeout": 5000,
-        "next": [
-            "扫荡关卡_调度下一关"
-        ],
-        "on_error": [
-            "扫荡关卡_结束"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1110,
-                "y": 1029
-            }
-        }
-    },
-    "五庄观_碾压确定": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    359,
-                    351,
-                    554,
-                    283
-                ],
-                "template": [
-                    "绿色确定.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "pre_wait_freezes": 200,
-        "action": {
-            "type": "Click"
-        },
-        "post_wait_freezes": 500,
-        "next": [
-            "五庄观_关闭碾压完成",
-            "五庄观_检查确定路由",
-            "五庄观_不使用祝福"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1394,
-                "y": 145
-            }
-        }
-    },
-    "$__mpe_external_扫荡关卡_调度下一关_新建Pipeline3": {
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
-    },
-    "$__mpe_external_扫荡关卡_结束_新建Pipeline3": {
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
-    },
-    "五庄观_攻略": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    2,
+                    968,
                     0,
-                    228,
-                    119
+                    311,
+                    639
                 ],
                 "template": [
-                    "攻略.png"
+                    "stages/五庄观.png"
                 ],
                 "green_mask": true
             }
         },
-        "timeout": 5000,
-        "next": [
-            "五庄观_关卡-起点"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -548,
-                "y": 669
-            }
-        }
-    },
-    "五庄观_检查确定路由": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    359,
-                    351,
-                    554,
-                    283
-                ],
-                "template": [
-                    "绿色确定.png"
-                ],
-                "green_mask": true
-            }
+        "action": {
+            "type": "Click"
         },
-        "next": [
-            "五庄观_碾压确定"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 1484,
-                "y": -259
-            }
-        }
-    },
-    "五庄观_开始挑战_检查路由": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    403,
-                    408,
-                    711,
-                    275
-                ],
-                "template": [
-                    "开始挑战.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "next": [
-            "五庄观_开始挑战"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 1035,
-                "y": -262
+                "x": -566,
+                "y": 1022
             }
         }
     }

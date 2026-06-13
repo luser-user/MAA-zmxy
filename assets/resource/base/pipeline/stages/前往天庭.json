@@ -15,14 +15,6 @@
             "version": "v1.5.3"
         }
     },
-    "$__mpe_external_扫荡关卡_初始化调度_新建Pipeline2": {
-        "$__mpe_code": {
-            "position": {
-                "x": 0,
-                "y": 0
-            }
-        }
-    },
     "打开地图_副本2": {
         "recognition": {
             "type": "TemplateMatch",
@@ -173,9 +165,7 @@
                 "display": "log"
             }
         },
-        "next": [
-            "扫荡关卡_初始化调度"
-        ],
+        "next": [],
         "$__mpe_code": {
             "position": {
                 "x": 1340,

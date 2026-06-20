@@ -447,6 +447,7 @@ deps/tools/*
 !deps/tools/*.schema.json
 build
 install
+.worktrees/
 
 # Tools
 tools/ImageCropper/**/*.png

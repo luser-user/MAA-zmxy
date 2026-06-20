@@ -13,6 +13,10 @@ except ModuleNotFoundError as e:
     ) from e
 
 from configure import configure_ocr_model
+from agent_runtime_config import (
+    configure_packaged_agent,
+    validate_packaged_agent_layout,
+)
 
 
 working_dir = Path(__file__).parent.parent.resolve()
@@ -117,10 +121,7 @@ def install_resource():
         interface = jsonc.load(f)
 
     interface["version"] = version
-    interface["agent"]["child_args"] = [
-    "-u",
-    "./agent/main.py",
-    ]
+    configure_packaged_agent(interface, os_name)
 
     with open(install_path / "interface.json", "w", encoding="utf-8") as f:
         jsonc.dump(interface, f, ensure_ascii=False, indent=4)
@@ -154,5 +155,6 @@ if __name__ == "__main__":
     install_resource()
     install_chores()
     install_agent()
+    validate_packaged_agent_layout(install_path, os_name)
 
     print(f"Install to {install_path} successfully.")

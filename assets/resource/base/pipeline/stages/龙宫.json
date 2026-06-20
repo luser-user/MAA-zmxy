@@ -3,13 +3,13 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1781345982829,
+            "lastSyncTime": 1781885335388,
             "isModifiedExternally": false,
             "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base\\pipeline\\stages\\龙宫.json",
             "savedViewport": {
-                "x": -597,
-                "y": -289,
-                "zoom": 0.63
+                "x": 338,
+                "y": -271,
+                "zoom": 0.57
             },
             "filename": "新建Pipeline2",
             "version": "v1.6.1"
@@ -61,7 +61,6 @@
         "post_wait_freezes": 1000,
         "next": [
             "龙宫_龙宫终",
-            "[JumpBack]龙宫1_开始挑战",
             "[JumpBack]进入龙宫_校验"
         ],
         "$__mpe_code": {
@@ -102,41 +101,6 @@
             "position": {
                 "x": -71,
                 "y": 971
-            }
-        }
-    },
-    "龙宫1_开始挑战": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    518,
-                    555,
-                    251,
-                    116
-                ],
-                "template": [
-                    "Stage_Sweep/开始挑战.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target_offset": [
-                    14,
-                    -304,
-                    -49,
-                    -46
-                ]
-            }
-        },
-        "post_wait_freezes": 1000,
-        "$__mpe_code": {
-            "position": {
-                "x": -52,
-                "y": 243
             }
         }
     },
@@ -334,10 +298,10 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    835,
-                    539,
-                    281,
-                    147
+                    231,
+                    488,
+                    1045,
+                    230
                 ],
                 "template": [
                     "Stage_Sweep/开始挑战.png"
@@ -346,15 +310,7 @@
             }
         },
         "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    952,
-                    596,
-                    65,
-                    29
-                ]
-            }
+            "type": "Click"
         },
         "next": [
             "龙宫_次数条",
@@ -373,10 +329,10 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    835,
-                    539,
-                    281,
-                    147
+                    251,
+                    481,
+                    1012,
+                    236
                 ],
                 "template": [
                     "Stage_Sweep/开始挑战.png"
@@ -385,15 +341,7 @@
             }
         },
         "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    952,
-                    596,
-                    65,
-                    29
-                ]
-            }
+            "type": "Click"
         },
         "$__mpe_code": {
             "position": {

@@ -3,12 +3,12 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1781341876956,
+            "lastSyncTime": 1781889003247,
             "isModifiedExternally": false,
             "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base\\pipeline\\stages\\关卡扫荡入口.json",
             "savedViewport": {
-                "x": -508,
-                "y": 218,
+                "x": -1055,
+                "y": -86,
                 "zoom": 0.86
             },
             "filename": "新建Pipeline4",
@@ -584,7 +584,7 @@
             }
         },
         "next": [
-            "关卡扫荡_龙宫"
+            "额外滑动"
         ],
         "$__mpe_code": {
             "position": {
@@ -620,6 +620,39 @@
             "position": {
                 "x": 1149,
                 "y": 607
+            }
+        }
+    },
+    "额外滑动": {
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    496,
+                    617,
+                    25,
+                    0
+                ],
+                "end": [
+                    [
+                        488,
+                        542,
+                        27,
+                        3
+                    ]
+                ],
+                "duration": [
+                    500
+                ]
+            }
+        },
+        "next": [
+            "关卡扫荡_龙宫"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 1749,
+                "y": 577
             }
         }
     }

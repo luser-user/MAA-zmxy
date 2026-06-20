@@ -1,25 +1,56 @@
 {
-    "$__mpe_config_新建Pipeline5": {
+    "$__mpe_config_新建Pipeline2": {
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1781344237834,
+            "lastSyncTime": 1781890352949,
             "isModifiedExternally": false,
             "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base\\pipeline\\stages\\龙门福地.json",
             "savedViewport": {
-                "x": 605,
-                "y": -83,
-                "zoom": 0.63
+                "x": -97,
+                "y": 86,
+                "zoom": 0.75
             },
-            "filename": "新建Pipeline5",
+            "filename": "新建Pipeline2",
             "version": "v1.6.1"
         }
     },
-    "$__mpe_external_通用_开始挑战_新建Pipeline5": {
+    "$__mpe_external_通用_开始挑战_新建Pipeline2": {
         "$__mpe_code": {
             "position": {
                 "x": 1166,
                 "y": 189
+            }
+        }
+    },
+    "滑动置顶": {
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    546,
+                    282,
+                    116,
+                    29
+                ],
+                "end": [
+                    [
+                        543,
+                        606,
+                        128,
+                        35
+                    ]
+                ]
+            }
+        },
+        "post_wait_freezes": 300,
+        "next": [
+            "龙门福地_关卡-起点"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": -428,
+                "y": 523
             }
         }
     },
@@ -99,8 +130,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": -166,
-                "y": 514
+                "x": -95,
+                "y": 549
             }
         }
     },
@@ -289,7 +320,7 @@
         }
     },
     "龙门福地_逃脱追击": {
-        "max_hit": 2,
+        "max_hit": 3,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -307,6 +338,7 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 500,
         "next": [
             "龙门福地_开始挑战"
         ],
@@ -318,7 +350,7 @@
         }
     },
     "龙门福地_魔蝎追击": {
-        "max_hit": 2,
+        "max_hit": 3,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -336,6 +368,7 @@
         "action": {
             "type": "Click"
         },
+        "post_wait_freezes": 500,
         "next": [
             "龙门福地_开始挑战"
         ],
@@ -343,37 +376,6 @@
             "position": {
                 "x": 349,
                 "y": 157
-            }
-        }
-    },
-    "滑动置顶": {
-        "action": {
-            "type": "Swipe",
-            "param": {
-                "begin": [
-                    546,
-                    282,
-                    116,
-                    29
-                ],
-                "end": [
-                    [
-                        543,
-                        606,
-                        128,
-                        35
-                    ]
-                ]
-            }
-        },
-        "post_wait_freezes": 300,
-        "next": [
-            "龙门福地_关卡-起点"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": -428,
-                "y": 523
             }
         }
     }

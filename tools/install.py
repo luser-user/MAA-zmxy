@@ -117,6 +117,10 @@ def install_resource():
         interface = jsonc.load(f)
 
     interface["version"] = version
+    interface["agent"]["child_args"] = [
+    "-u",
+    "./agent/main.py",
+    ]
 
     with open(install_path / "interface.json", "w", encoding="utf-8") as f:
         jsonc.dump(interface, f, ensure_ascii=False, indent=4)
@@ -138,6 +142,10 @@ def install_agent():
         working_dir / "agent",
         install_path / "agent",
         dirs_exist_ok=True,
+    )
+    shutil.copy2(
+        working_dir / "requirements.txt",
+        install_path / "requirements.txt",
     )
 
 

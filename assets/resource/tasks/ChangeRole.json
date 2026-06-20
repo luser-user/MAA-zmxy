@@ -1,7 +1,7 @@
 {
     "task": [
         {
-            "name": "切换账号",
+            "name": "切换角色",
             "entry": "确认在村庄",
             "group": [
                 "daily"

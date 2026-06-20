@@ -51,6 +51,7 @@
         "resource/tasks/Oneclicksweep.json",
         "resource/tasks/StageSweep.json",
         "resource/tasks/StartUp.json",
-        "resource/tasks/DharmaCharacteristic.json"
+        "resource/tasks/DharmaCharacteristic.json",
+        "resource/tasks/ChangeRole.json"
     ]
 }

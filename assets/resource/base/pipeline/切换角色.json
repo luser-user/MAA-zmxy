@@ -3,16 +3,16 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1779096874131,
+            "lastSyncTime": 1781950867425,
             "isModifiedExternally": false,
-            "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\resource\\base\\pipeline\\切换角色.json",
+            "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base\\pipeline\\切换角色.json",
             "savedViewport": {
-                "x": -874,
-                "y": -375,
-                "zoom": 0.57
+                "x": -133,
+                "y": -132,
+                "zoom": 0.49
             },
             "filename": "新建Pipeline6",
-            "version": "v1.5.3"
+            "version": "v1.6.1"
         }
     },
     "关闭公告": {
@@ -34,16 +34,16 @@
         "action": {
             "type": "Click"
         },
-        "post_wait_freezes": 1000,
+        "post_wait_freezes": 3000,
         "next": [
-            "关闭活动",
+            "[JumpBack]关闭活动",
             "检查挑战",
             "检查竞技"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3102,
-                "y": 831
+                "x": 3194,
+                "y": 825
             }
         }
     },
@@ -52,13 +52,13 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1071,
-                    10,
+                    1065,
+                    11,
                     95,
-                    84
+                    90
                 ],
                 "template": [
-                    "普通叉.png"
+                    "public/普通叉.png"
                 ],
                 "green_mask": true,
                 "method": 5
@@ -68,14 +68,44 @@
         "action": {
             "type": "Click"
         },
+        "$__mpe_code": {
+            "position": {
+                "x": 3526,
+                "y": 1275
+            }
+        }
+    },
+    "切换角色_世界地图_检查1": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1052,
+                    584,
+                    225,
+                    135
+                ],
+                "template": [
+                    "public/世界地图.png"
+                ],
+                "green_mask": true
+            }
+        },
         "next": [
-            "检查挑战",
-            "检查竞技"
+            "打开菜单"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3359,
-                "y": 1214
+                "x": 1452,
+                "y": 1321
+            }
+        }
+    },
+    "切换角色成功": {
+        "$__mpe_code": {
+            "position": {
+                "x": 4269,
+                "y": 944
             }
         }
     },
@@ -112,13 +142,10 @@
         "next": [
             "进入游戏"
         ],
-        "on_error": [
-            "翻页角色"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 2568,
-                "y": 853
+                "x": 2606,
+                "y": 829
             }
         }
     },
@@ -133,7 +160,7 @@
                     132
                 ],
                 "template": [
-                    "菜单.png"
+                    "public/菜单.png"
                 ],
                 "green_mask": true,
                 "threshold": [
@@ -142,14 +169,24 @@
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target": [
+                    1176,
+                    52,
+                    54,
+                    43
+                ]
+            }
         },
+        "post_wait_freezes": 1000,
         "next": [
-            "打开设置"
+            "打开设置",
+            "切换角色_世界地图_检查1"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1262,
+                "x": 1198,
                 "y": 843
             }
         }
@@ -159,31 +196,37 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1021,
-                    5,
-                    154,
-                    133
+                    975,
+                    6,
+                    233,
+                    160
                 ],
                 "template": [
-                    "设置.png"
+                    "public/设置.png"
                 ],
                 "green_mask": true
             }
         },
         "action": {
-            "type": "Click"
+            "type": "Click",
+            "param": {
+                "target": [
+                    1073,
+                    48,
+                    36,
+                    41
+                ]
+            }
         },
-        "timeout": 5000,
+        "post_wait_freezes": 1000,
         "next": [
-            "点击开始界面"
-        ],
-        "on_error": [
-            "打开菜单"
+            "点击开始界面",
+            "[JumpBack]打开设置_校验"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1523,
-                "y": 832
+                "x": 1497,
+                "y": 831
             }
         }
     },
@@ -203,10 +246,13 @@
                 "green_mask": true
             }
         },
+        "next": [
+            "切换角色成功"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 3681,
-                "y": 660
+                "x": 3766,
+                "y": 642
             }
         }
     },
@@ -226,6 +272,9 @@
                 "green_mask": true
             }
         },
+        "next": [
+            "切换角色成功"
+        ],
         "$__mpe_code": {
             "position": {
                 "x": 3746,
@@ -244,7 +293,7 @@
                     211
                 ],
                 "template": [
-                    "开始界面.png"
+                    "public/开始界面.png"
                 ],
                 "green_mask": true
             }
@@ -252,12 +301,9 @@
         "action": {
             "type": "Click"
         },
-        "timeout": 5000,
         "next": [
-            "确定回到开始界面"
-        ],
-        "on_error": [
-            "打开设置"
+            "确定回到开始界面",
+            "[JumpBack]点击开始界面_校验"
         ],
         "$__mpe_code": {
             "position": {
@@ -277,19 +323,16 @@
                     306
                 ],
                 "template": [
-                    "设置-确定.png"
-                ],
-                "green_mask": true
+                    "public/设置-确定.png"
+                ]
             }
         },
         "action": {
             "type": "Click"
         },
         "next": [
-            "翻页角色"
-        ],
-        "on_error": [
-            "点击开始界面"
+            "翻页角色",
+            "[JumpBack]确定回到开始界面_校验"
         ],
         "$__mpe_code": {
             "position": {
@@ -309,7 +352,7 @@
                     135
                 ],
                 "template": [
-                    "世界地图.png"
+                    "public/世界地图.png"
                 ],
                 "green_mask": true,
                 "threshold": [
@@ -333,8 +376,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 986,
-                "y": 822
+                "x": 930,
+                "y": 801
             }
         }
     },
@@ -367,11 +410,10 @@
         },
         "repeat": 3,
         "repeat_delay": 200,
+        "post_wait_freezes": 500,
         "next": [
-            "定位最后一名角色"
-        ],
-        "on_error": [
-            "确定回到开始界面"
+            "定位最后一名角色",
+            "[JumpBack]翻页角色_校验"
         ],
         "$__mpe_code": {
             "position": {
@@ -399,15 +441,159 @@
         "action": {
             "type": "Click"
         },
-        "repeat": 5,
-        "repeat_delay": 200,
         "next": [
-            "关闭公告"
+            "关闭公告",
+            "[JumpBack]进入游戏_校验"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2831,
-                "y": 851
+                "x": 2896,
+                "y": 837
+            }
+        }
+    },
+    "打开设置_校验": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    987,
+                    2,
+                    211,
+                    140
+                ],
+                "template": [
+                    "public/设置.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1073,
+                    48,
+                    36,
+                    41
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 1778,
+                "y": 1262
+            }
+        }
+    },
+    "点击开始界面_校验": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    829,
+                    474,
+                    219,
+                    211
+                ],
+                "template": [
+                    "public/开始界面.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2042,
+                "y": 1212
+            }
+        }
+    },
+    "确定回到开始界面_校验": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    367,
+                    203,
+                    568,
+                    306
+                ],
+                "template": [
+                    "public/设置-确定.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2338,
+                "y": 1270
+            }
+        }
+    },
+    "翻页角色_校验": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    61,
+                    474,
+                    178,
+                    114
+                ],
+                "template": [
+                    "角色翻页.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    112,
+                    520,
+                    43,
+                    11
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 2635,
+                "y": 1296
+            }
+        }
+    },
+    "进入游戏_校验": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    494,
+                    546,
+                    289,
+                    135
+                ],
+                "template": [
+                    "进入游戏.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 3211,
+                "y": 1218
             }
         }
     }

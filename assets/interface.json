@@ -44,13 +44,11 @@
     "import": [
         "resource/tasks/preset/Daily.json",
         "resource/tasks/Active.json",
-        "resource/tasks/Close.json",
         "resource/tasks/Construction.json",
         "resource/tasks/AnnouncementTasks.json",
         "resource/tasks/FrostRuins.json",
         "resource/tasks/Oneclicksweep.json",
         "resource/tasks/StageSweep.json",
-        "resource/tasks/StartUp.json",
         "resource/tasks/DharmaCharacteristic.json",
         "resource/tasks/ChangeRole.json"
     ]

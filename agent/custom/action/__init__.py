@@ -1,8 +1,11 @@
 from importlib import import_module
 
 ACTION_MODULES: tuple[str, ...] = (
+    "check_announcement_task",
+    "check_exploration_count",
     "check_one_click_domination_cost",
     "check_remaining_count",
+    "CheckChaosRelicCount",
 )
 
 

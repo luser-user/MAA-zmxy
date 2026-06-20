@@ -30,7 +30,7 @@
             "./../agent/main.py"
         ]
     },
-     "group": [
+    "group": [
         {
             "name": "daily",
             "label": "日常任务"
@@ -46,9 +46,11 @@
         "resource/tasks/Active.json",
         "resource/tasks/Close.json",
         "resource/tasks/Construction.json",
+        "resource/tasks/AnnouncementTasks.json",
         "resource/tasks/FrostRuins.json",
         "resource/tasks/Oneclicksweep.json",
         "resource/tasks/StageSweep.json",
-        "resource/tasks/StartUp.json"
+        "resource/tasks/StartUp.json",
+        "resource/tasks/DharmaCharacteristic.json"
     ]
 }

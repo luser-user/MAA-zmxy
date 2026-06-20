@@ -3,13 +3,13 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1780741362300,
+            "lastSyncTime": 1781885030802,
             "isModifiedExternally": false,
             "filePath": "E:\\MAA-ZMXY\\MAA-zmxy\\assets\\resource\\base\\pipeline\\一键扫荡.json",
             "savedViewport": {
-                "x": 149,
-                "y": 183,
-                "zoom": 0.57
+                "x": -342,
+                "y": -30,
+                "zoom": 0.75
             },
             "filename": "新建Pipeline3",
             "version": "v1.6.1"
@@ -76,7 +76,7 @@
                 ]
             }
         },
-        "timeout": 3000,
+        "post_wait_freezes": 500,
         "focus": {
             "Node.Recognition.Starting": {
                 "content": "当前找图：一键碾压.png",
@@ -103,10 +103,10 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    0,
-                    223,
-                    166,
-                    193
+                    7,
+                    219,
+                    298,
+                    490
                 ],
                 "template": [
                     "One-click_domination/云游.png"
@@ -474,6 +474,40 @@
             }
         }
     },
+    "打开地图_校验": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1129,
+                    591,
+                    147,
+                    128
+                ],
+                "template": [
+                    "public/世界地图.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1176,
+                    625,
+                    50,
+                    57
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": -100,
+                "y": 475
+            }
+        }
+    },
     "检查一键碾压消耗": {
         "recognition": {
             "type": "And",
@@ -565,6 +599,40 @@
             "position": {
                 "x": 23,
                 "y": 23
+            }
+        }
+    },
+    "点击天庭小地图_校验": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    199,
+                    0,
+                    941,
+                    318
+                ],
+                "template": [
+                    "public/天庭小地图.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    553,
+                    106,
+                    48,
+                    43
+                ]
+            }
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 317,
+                "y": 564
             }
         }
     },
@@ -866,74 +934,6 @@
             "position": {
                 "x": 1711,
                 "y": -145
-            }
-        }
-    },
-    "打开地图_校验": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1129,
-                    591,
-                    147,
-                    128
-                ],
-                "template": [
-                    "public/世界地图.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    1176,
-                    625,
-                    50,
-                    57
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": -100,
-                "y": 475
-            }
-        }
-    },
-    "点击天庭小地图_校验": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    199,
-                    0,
-                    941,
-                    318
-                ],
-                "template": [
-                    "public/天庭小地图.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click",
-            "param": {
-                "target": [
-                    553,
-                    106,
-                    48,
-                    43
-                ]
-            }
-        },
-        "$__mpe_code": {
-            "position": {
-                "x": 317,
-                "y": 564
             }
         }
     }

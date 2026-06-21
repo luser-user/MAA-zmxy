@@ -154,10 +154,17 @@ jobs:
             throw "Windows artifact created an unexpected .venv"
           }
 
-      - uses: actions/upload-artifact@v4
+      - name: Package artifact
+        shell: pwsh
+        run: |
+          Compress-Archive -Path install\* -DestinationPath MaaXXX-win-${{ matrix.arch }}.zip -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
           name: MaaXXX-win-${{ matrix.arch }}
-          path: install
+          path: MaaXXX-win-${{ matrix.arch }}.zip
+          retention-days: 7
 
   install_linux:
     needs: meta
@@ -227,10 +234,17 @@ jobs:
             "from maa.agent.agent_server import AgentServer; from maa.tasker import Tasker; from maa.toolkit import Toolkit; print('Agent runtime imports OK')"
           rm -rf .ci-agent-venv
 
-      - uses: actions/upload-artifact@v4
+      - name: Package artifact
+        run: |
+          cd install
+          zip -r ../MaaXXX-linux-${{ matrix.arch }}.zip .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
           name: MaaXXX-linux-${{ matrix.arch }}
-          path: install
+          path: MaaXXX-linux-${{ matrix.arch }}.zip
+          retention-days: 7
 
   install_other:
     needs: meta
@@ -289,10 +303,17 @@ jobs:
       - name: Build artifact
         run: python tools/install.py ${{ needs.meta.outputs.tag }} ${{ matrix.os }} ${{ matrix.arch }}
 
-      - uses: actions/upload-artifact@v4
+      - name: Package artifact
+        run: |
+          cd install
+          zip -r ../MaaXXX-${{ matrix.os }}-${{ matrix.arch }}.zip .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
         with:
           name: MaaXXX-${{ matrix.os }}-${{ matrix.arch }}
-          path: install
+          path: MaaXXX-${{ matrix.os }}-${{ matrix.arch }}.zip
+          retention-days: 7
 
   changelog:
     name: Generate changelog

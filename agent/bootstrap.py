@@ -9,6 +9,13 @@ from utils import logger
 VENV_NAME = ".venv"
 REQUIREMENTS_FILE = "requirements.txt"
 REQUIREMENTS_STATE_FILE = ".requirements.sha256"
+AGENT_RUNTIME_PROBE = (
+    "from maa.agent.agent_server import AgentServer; "
+    "from maa.tasker import Tasker; "
+    "from maa.toolkit import Toolkit; "
+    "from maa.library import Library; "
+    "Library.agent_server()"
+)
 
 
 def _venv_dir(project_root: Path) -> Path:
@@ -107,9 +114,11 @@ def _write_requirements_state(venv_dir: Path, requirements_path: Path) -> None:
     )
 
 
-def _can_import_maa(python_executable: Path, project_root: Path) -> bool:
+def _agent_runtime_is_healthy(
+    python_executable: Path, project_root: Path
+) -> bool:
     result = subprocess.run(
-        [str(python_executable), "-c", "import maa"],
+        [str(python_executable), "-c", AGENT_RUNTIME_PROBE],
         cwd=project_root,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -140,6 +149,7 @@ def _install_requirements(
     project_root: Path,
     requirements_path: Path,
     allow_online_fallback: bool = True,
+    force_reinstall: bool = False,
 ) -> None:
     _ensure_pip(python_executable, project_root)
     install_cmd = [
@@ -147,9 +157,11 @@ def _install_requirements(
         "-m",
         "pip",
         "install",
-        "-r",
-        str(requirements_path),
     ]
+    if force_reinstall:
+        install_cmd.append("--force-reinstall")
+    install_cmd.extend(["-r", str(requirements_path)])
+
     deps_dir = project_root / "deps"
     has_packaged_wheels = deps_dir.is_dir() and any(
         wheel_path.is_file() for wheel_path in deps_dir.glob("*.whl")
@@ -207,9 +219,9 @@ def _ensure_venv_dependencies(project_root: Path, venv_dir: Path) -> Path:
         logger.error("Missing %s in project root", REQUIREMENTS_FILE)
         raise SystemExit(1)
 
-    if _requirements_are_current(venv_dir, requirements_path) and _can_import_maa(
-        python_executable, project_root
-    ):
+    if _requirements_are_current(
+        venv_dir, requirements_path
+    ) and _agent_runtime_is_healthy(python_executable, project_root):
         return python_executable
 
     _install_requirements(python_executable, project_root, requirements_path)
@@ -220,7 +232,7 @@ def _ensure_venv_dependencies(project_root: Path, venv_dir: Path) -> Path:
 def ensure_embedded_dependencies(project_root: str | Path) -> None:
     project_root = Path(project_root).resolve()
     python_executable = Path(sys.executable)
-    if _can_import_maa(python_executable, project_root):
+    if _agent_runtime_is_healthy(python_executable, project_root):
         return
 
     requirements_path = project_root / REQUIREMENTS_FILE
@@ -233,7 +245,15 @@ def ensure_embedded_dependencies(project_root: str | Path) -> None:
         project_root,
         requirements_path,
         allow_online_fallback=False,
+        force_reinstall=True,
     )
+
+    if not _agent_runtime_is_healthy(python_executable, project_root):
+        logger.error(
+            "Offline Agent dependency repair validation failed for %s",
+            python_executable,
+        )
+        raise SystemExit(1)
 
 
 def ensure_venv_and_relaunch_if_needed(

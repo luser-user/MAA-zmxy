@@ -15,6 +15,54 @@ import bootstrap
 import main as agent_main
 
 
+class AgentRuntimeHealthProbeTests(unittest.TestCase):
+    def test_runtime_probe_rejects_partial_install_with_only_top_level_maa(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            maa_dir = root / "maa"
+            maa_dir.mkdir()
+            (maa_dir / "__init__.py").write_text("", encoding="utf-8")
+
+            plain_import = subprocess.run(
+                [sys.executable, "-c", "import maa"],
+                cwd=root,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+
+            self.assertEqual(plain_import.returncode, 0)
+            self.assertFalse(
+                bootstrap._agent_runtime_is_healthy(Path(sys.executable), root)
+            )
+
+    def test_runtime_probe_loads_exact_agent_runtime_quietly(self):
+        python_executable = Path(sys.executable)
+
+        with mock.patch.object(
+            bootstrap.subprocess,
+            "run",
+            return_value=subprocess.CompletedProcess([], 0),
+        ) as run:
+            self.assertTrue(
+                bootstrap._agent_runtime_is_healthy(python_executable, ROOT)
+            )
+
+        run.assert_called_once()
+        cmd = run.call_args.args[0]
+        self.assertEqual(cmd[:2], [str(python_executable), "-c"])
+        probe = cmd[2]
+        self.assertIn("from maa.agent.agent_server import AgentServer", probe)
+        self.assertIn("from maa.tasker import Tasker", probe)
+        self.assertIn("from maa.toolkit import Toolkit", probe)
+        self.assertIn("from maa.library import Library", probe)
+        self.assertIn("Library.agent_server()", probe)
+        self.assertEqual(run.call_args.kwargs["cwd"], ROOT)
+        self.assertIs(run.call_args.kwargs["stdout"], subprocess.DEVNULL)
+        self.assertIs(run.call_args.kwargs["stderr"], subprocess.DEVNULL)
+        self.assertFalse(run.call_args.kwargs["check"])
+
+
 class AgentDependencyInstallTests(unittest.TestCase):
     def test_install_requirements_prefers_real_wheels_with_no_index(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -175,26 +223,67 @@ class AgentDependencyInstallTests(unittest.TestCase):
                 "install Python requirements",
             )
 
+    def test_install_requirements_force_reinstalls_packaged_wheels_when_requested(
+        self,
+    ):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            deps_dir = root / "deps"
+            deps_dir.mkdir()
+            (deps_dir / "maafw.whl").write_bytes(b"wheel")
+            requirements_path = root / "requirements.txt"
+            requirements_path.write_text("maafw\n", encoding="utf-8")
+            python_executable = root / "python" / "python.exe"
+
+            with mock.patch.object(bootstrap, "_ensure_pip"), mock.patch.object(
+                bootstrap,
+                "_run",
+            ) as run:
+                bootstrap._install_requirements(
+                    python_executable,
+                    root,
+                    requirements_path,
+                    allow_online_fallback=False,
+                    force_reinstall=True,
+                )
+
+            run.assert_called_once_with(
+                [
+                    str(python_executable),
+                    "-m",
+                    "pip",
+                    "install",
+                    "--force-reinstall",
+                    "-r",
+                    str(requirements_path),
+                    "--find-links",
+                    str(deps_dir),
+                    "--no-index",
+                ],
+                root,
+                "install Python requirements from packaged wheels",
+            )
+
 
 class EmbeddedDependencyTests(unittest.TestCase):
-    def test_embedded_dependencies_skip_install_when_maa_is_importable(self):
+    def test_embedded_dependencies_skip_install_when_agent_runtime_is_healthy(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
 
             with mock.patch.object(
                 bootstrap,
-                "_can_import_maa",
+                "_agent_runtime_is_healthy",
                 return_value=True,
-            ) as can_import, mock.patch.object(
+            ) as runtime_is_healthy, mock.patch.object(
                 bootstrap,
                 "_install_requirements",
             ) as install:
                 bootstrap.ensure_embedded_dependencies(root)
 
-            can_import.assert_called_once_with(Path(sys.executable), root)
+            runtime_is_healthy.assert_called_once_with(Path(sys.executable), root)
             install.assert_not_called()
 
-    def test_embedded_dependencies_repair_offline_with_current_interpreter(self):
+    def test_embedded_dependencies_force_repair_offline_and_recheck_runtime(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             requirements_path = root / "requirements.txt"
@@ -202,9 +291,9 @@ class EmbeddedDependencyTests(unittest.TestCase):
 
             with mock.patch.object(
                 bootstrap,
-                "_can_import_maa",
-                return_value=False,
-            ), mock.patch.object(
+                "_agent_runtime_is_healthy",
+                side_effect=[False, True],
+            ) as runtime_is_healthy, mock.patch.object(
                 bootstrap,
                 "_install_requirements",
             ) as install:
@@ -215,6 +304,14 @@ class EmbeddedDependencyTests(unittest.TestCase):
                 root,
                 requirements_path,
                 allow_online_fallback=False,
+                force_reinstall=True,
+            )
+            self.assertEqual(runtime_is_healthy.call_count, 2)
+            runtime_is_healthy.assert_has_calls(
+                [
+                    mock.call(Path(sys.executable), root),
+                    mock.call(Path(sys.executable), root),
+                ]
             )
 
     def test_embedded_dependencies_require_requirements_file(self):
@@ -223,7 +320,7 @@ class EmbeddedDependencyTests(unittest.TestCase):
 
             with mock.patch.object(
                 bootstrap,
-                "_can_import_maa",
+                "_agent_runtime_is_healthy",
                 return_value=False,
             ), mock.patch.object(
                 bootstrap,
@@ -234,6 +331,44 @@ class EmbeddedDependencyTests(unittest.TestCase):
 
             self.assertEqual(context.exception.code, 1)
             install.assert_not_called()
+
+    def test_embedded_dependencies_exit_when_repaired_runtime_is_still_unhealthy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            requirements_path = root / "requirements.txt"
+            requirements_path.write_text("maafw\n", encoding="utf-8")
+
+            with mock.patch.object(
+                bootstrap,
+                "_agent_runtime_is_healthy",
+                side_effect=[False, False],
+            ) as runtime_is_healthy, mock.patch.object(
+                bootstrap,
+                "_install_requirements",
+            ) as install, mock.patch.object(
+                bootstrap.logger,
+                "error",
+            ) as log_error:
+                with self.assertRaises(SystemExit) as context:
+                    bootstrap.ensure_embedded_dependencies(root)
+
+            self.assertEqual(context.exception.code, 1)
+            install.assert_called_once_with(
+                Path(sys.executable),
+                root,
+                requirements_path,
+                allow_online_fallback=False,
+                force_reinstall=True,
+            )
+            self.assertEqual(runtime_is_healthy.call_count, 2)
+            log_text = " ".join(
+                " ".join(str(value) for value in call.args)
+                for call in log_error.call_args_list
+            )
+            self.assertIn(
+                "Offline Agent dependency repair validation failed",
+                log_text,
+            )
 
 
 class VenvCreationTests(unittest.TestCase):

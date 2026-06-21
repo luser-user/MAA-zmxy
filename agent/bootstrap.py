@@ -136,27 +136,62 @@ def _ensure_pip(python_executable: Path, project_root: Path) -> None:
 
 
 def _install_requirements(
-    python_executable: Path, project_root: Path, requirements_path: Path
+    python_executable: Path,
+    project_root: Path,
+    requirements_path: Path,
+    allow_online_fallback: bool = True,
 ) -> None:
     _ensure_pip(python_executable, project_root)
-    _run(
-        [
-            str(python_executable),
-            "-m",
-            "pip",
-            "install",
-            "-r",
-            str(requirements_path),
-        ],
-        project_root,
-        "install Python requirements",
+    install_cmd = [
+        str(python_executable),
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        str(requirements_path),
+    ]
+    deps_dir = project_root / "deps"
+    has_packaged_wheels = deps_dir.is_dir() and any(
+        wheel_path.is_file() for wheel_path in deps_dir.glob("*.whl")
     )
+
+    if has_packaged_wheels:
+        try:
+            _run(
+                [*install_cmd, "--find-links", str(deps_dir), "--no-index"],
+                project_root,
+                "install Python requirements from packaged wheels",
+            )
+            return
+        except SystemExit:
+            if not allow_online_fallback:
+                raise
+
+    if not allow_online_fallback:
+        logger.error("No packaged wheel files found in %s", deps_dir)
+        raise SystemExit(1)
+
+    _run(install_cmd, project_root, "install Python requirements")
 
 
 def _create_venv(venv_dir: Path, project_root: Path) -> None:
     if venv_dir.exists():
         return
-    _run([sys.executable, "-m", "venv", str(venv_dir)], project_root, "create venv")
+    cmd = [sys.executable, "-m", "venv", str(venv_dir)]
+    logger.info("%s: %s", "create venv", " ".join(cmd))
+    try:
+        subprocess.run(cmd, cwd=project_root, check=True)
+    except subprocess.CalledProcessError as exc:
+        logger.error("create venv failed with exit code %s", exc.returncode)
+        if sys.platform.startswith("linux"):
+            logger.error(
+                "Install Python 3.12 with venv support (for Debian/Ubuntu: "
+                "install python3.12-venv or python3-venv), then retry."
+            )
+        raise SystemExit(exc.returncode) from exc
+    except OSError as exc:
+        logger.error("create venv failed: %s", exc)
+        raise SystemExit(1) from exc
 
 
 def _ensure_venv_dependencies(project_root: Path, venv_dir: Path) -> Path:
@@ -180,6 +215,25 @@ def _ensure_venv_dependencies(project_root: Path, venv_dir: Path) -> Path:
     _install_requirements(python_executable, project_root, requirements_path)
     _write_requirements_state(venv_dir, requirements_path)
     return python_executable
+
+
+def ensure_embedded_dependencies(project_root: str | Path) -> None:
+    project_root = Path(project_root).resolve()
+    python_executable = Path(sys.executable)
+    if _can_import_maa(python_executable, project_root):
+        return
+
+    requirements_path = project_root / REQUIREMENTS_FILE
+    if not requirements_path.is_file():
+        logger.error("Missing %s in project root", REQUIREMENTS_FILE)
+        raise SystemExit(1)
+
+    _install_requirements(
+        python_executable,
+        project_root,
+        requirements_path,
+        allow_online_fallback=False,
+    )
 
 
 def ensure_venv_and_relaunch_if_needed(

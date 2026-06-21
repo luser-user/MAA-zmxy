@@ -214,15 +214,18 @@ def main():
     parser.add_argument(
         "--schema-dir",
         type=str,
-        default="tools/schema",
-        help="Directory containing schema files (default: tools/schema)",
+        default="deps/tools",
+        help="Directory containing schema files (default: deps/tools)",
     )
     parser.add_argument(
         "--resource-dirs",
         type=str,
         nargs="+",
-        default=["assets/resource"],
-        help="Directories containing resource files to validate (default: assets/resource)",
+        default=["assets/resource/base/pipeline"],
+        help=(
+            "Directories containing pipeline files to validate "
+            "(default: assets/resource/base/pipeline)"
+        ),
     )
     parser.add_argument(
         "--exclude-dirs",
@@ -242,8 +245,11 @@ def main():
         "--task-dirs",
         type=str,
         nargs="*",
-        default=[],
-        help="Directories containing task files to validate against interface_import.schema.json (default: none)",
+        default=["assets/resource/tasks"],
+        help=(
+            "Directories containing task files to validate against "
+            "interface_import.schema.json (default: assets/resource/tasks)"
+        ),
     )
 
     args = parser.parse_args()

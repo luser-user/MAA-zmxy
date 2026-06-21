@@ -2,6 +2,7 @@
     "task": [
         {
             "name": "日常活跃",
+            "entry": "日常活跃",
             "group": [
                 "daily"
             ]

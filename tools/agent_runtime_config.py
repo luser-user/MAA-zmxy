@@ -33,7 +33,9 @@ def validate_packaged_agent_layout(root: Path, target_os: str) -> None:
 
     if target_os in {"win", "linux"}:
         deps_dir = root / "deps"
-        if not deps_dir.is_dir() or not any(deps_dir.glob("*.whl")):
+        if not deps_dir.is_dir() or not any(
+            path.is_file() for path in deps_dir.glob("*.whl")
+        ):
             missing.append(deps_dir)
 
     if (root / ".venv").exists():

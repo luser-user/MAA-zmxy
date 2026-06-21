@@ -108,6 +108,15 @@ class ValidatePackagedAgentLayoutTests(unittest.TestCase):
             with self.assertRaisesRegex(FileNotFoundError, "deps"):
                 validate_packaged_agent_layout(root, "linux")
 
+    def test_wheel_named_directory_does_not_satisfy_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self._write_common_layout(root)
+            (root / "deps" / "fake.whl").mkdir(parents=True)
+
+            with self.assertRaisesRegex(FileNotFoundError, "deps"):
+                validate_packaged_agent_layout(root, "linux")
+
     def test_packaged_layout_rejects_venv(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

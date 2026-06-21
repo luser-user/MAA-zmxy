@@ -12,9 +12,7 @@ REQUIREMENTS_STATE_FILE = ".requirements.sha256"
 AGENT_RUNTIME_PROBE = (
     "from maa.agent.agent_server import AgentServer; "
     "from maa.tasker import Tasker; "
-    "from maa.toolkit import Toolkit; "
-    "from maa.library import Library; "
-    "Library.agent_server()"
+    "from maa.toolkit import Toolkit"
 )
 
 

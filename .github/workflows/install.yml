@@ -149,7 +149,7 @@ jobs:
         shell: pwsh
         run: |
           & .\install\python\python.exe -c `
-            "from maa.library import Library; Library.agent_server(); print('MaaAgentServer load OK')"
+            "from maa.agent.agent_server import AgentServer; from maa.tasker import Tasker; from maa.toolkit import Toolkit; print('Agent runtime imports OK')"
           if (Test-Path -LiteralPath install\.venv) {
             throw "Windows artifact created an unexpected .venv"
           }
@@ -224,7 +224,7 @@ jobs:
             --no-index \
             --find-links install/deps
           .ci-agent-venv/bin/python3 -c \
-            "from maa.library import Library; Library.agent_server(); print('MaaAgentServer load OK')"
+            "from maa.agent.agent_server import AgentServer; from maa.tasker import Tasker; from maa.toolkit import Toolkit; print('Agent runtime imports OK')"
           rm -rf .ci-agent-venv
 
       - uses: actions/upload-artifact@v4

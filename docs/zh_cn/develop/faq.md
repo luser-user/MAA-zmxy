@@ -40,3 +40,10 @@ Win10 或者 Win11 系统自带了一份 "Python"，但它其实只是一个安�
 > [!WARNING]
 > 在提问前，请完整阅读 [MaaFramework 开发文档](https://maafw.com/docs/1.1-QuickStarted)以及[如何开发](./how_to_develop.md)，通常情况下他们能解决大多数问题。
 > 在提问时，请 **具体指出文档中困惑的章节** / **分享你的项目文件中的具体内容** / **提供完整的报错信息** ，不然你能得的大概率只有类似 _“请先读文档”_ 这样的回答。
+
+## Agent 需要单独安装 Python 吗？
+
+- Windows 正式版自带 Python 3.12，不读取系统 PATH，也不需要单独安装 Python。
+- Linux 正式版需要系统提供 Python 3.12、pip 和 venv。Debian/Ubuntu 可安装 `python3 python3-pip python3-venv`。
+- Linux 首次启动会在程序目录创建 `.venv`，并优先从随包的 `deps` 目录离线安装依赖。
+- 源码开发模式仍使用仓库根目录的 `.venv`。

@@ -2,7 +2,7 @@ import os
 import sys
 from pathlib import Path
 
-from bootstrap import ensure_venv_and_relaunch_if_needed
+from bootstrap import ensure_venv_and_relaunch_if_needed, should_use_project_venv
 from utils import logger
 
 
@@ -42,7 +42,8 @@ def main() -> int:
         _print_usage()
         return 1
 
-    ensure_venv_and_relaunch_if_needed(project_root, current_file)
+    if should_use_project_venv(project_root):
+        ensure_venv_and_relaunch_if_needed(project_root, current_file)
 
     from maa.agent.agent_server import AgentServer
     from maa.tasker import Tasker

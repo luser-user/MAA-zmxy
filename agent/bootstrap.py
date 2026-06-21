@@ -21,6 +21,40 @@ def _venv_python(venv_dir: Path) -> Path:
     return venv_dir / "bin" / "python3"
 
 
+def _resolved_path(path: Path) -> Path:
+    try:
+        return path.resolve()
+    except OSError:
+        return path
+
+
+def should_use_project_venv(
+    project_root: str | Path,
+    platform_name: str | None = None,
+    executable: str | Path | None = None,
+) -> bool:
+    project_root = Path(project_root).resolve()
+    platform_name = platform_name or sys.platform
+    executable = Path(executable or sys.executable)
+
+    if not (project_root / "interface.json").is_file():
+        return True
+
+    if platform_name.startswith("win"):
+        bundled_python = project_root / "python" / "python.exe"
+        resolved_bundled_python = _resolved_path(bundled_python)
+        resolved_executable = _resolved_path(executable)
+        if resolved_executable != resolved_bundled_python:
+            raise RuntimeError(
+                "Packaged Windows Agent must run with bundled Python: "
+                f"{resolved_bundled_python}; current interpreter: "
+                f"{resolved_executable}"
+            )
+        return False
+
+    return True
+
+
 def _is_running_in_project_venv(venv_dir: Path) -> bool:
     try:
         return Path(sys.prefix).resolve() == venv_dir.resolve()

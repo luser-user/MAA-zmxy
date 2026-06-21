@@ -24,8 +24,11 @@ def _venv_python(venv_dir: Path) -> Path:
 def _resolved_path(path: Path) -> Path:
     try:
         return path.resolve()
-    except OSError:
-        return path
+    except (OSError, RuntimeError):
+        try:
+            return path.absolute()
+        except (OSError, RuntimeError):
+            return path
 
 
 def should_use_project_venv(
@@ -33,7 +36,7 @@ def should_use_project_venv(
     platform_name: str | None = None,
     executable: str | Path | None = None,
 ) -> bool:
-    project_root = Path(project_root).resolve()
+    project_root = _resolved_path(Path(project_root))
     platform_name = platform_name or sys.platform
     executable = Path(executable or sys.executable)
 

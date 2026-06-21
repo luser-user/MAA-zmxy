@@ -63,6 +63,73 @@ class AgentRuntimeModeTests(unittest.TestCase):
             self.assertIn(str(bundled_python), message)
             self.assertIn(str(executable), message)
 
+    def test_packaged_windows_preserves_diagnostic_when_root_resolve_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "interface.json").write_text("{}", encoding="utf-8")
+            bundled_python = root / "python" / "python.exe"
+            executable = root / "system-python" / "python.exe"
+            original_resolve = Path.resolve
+
+            for error_type in (OSError, RuntimeError):
+                with self.subTest(error_type=error_type.__name__):
+
+                    def resolve_with_root_failure(path, *args, **kwargs):
+                        if path == root:
+                            raise error_type("project root resolve failed")
+                        return original_resolve(path, *args, **kwargs)
+
+                    with mock.patch.object(
+                        Path,
+                        "resolve",
+                        autospec=True,
+                        side_effect=resolve_with_root_failure,
+                    ):
+                        with self.assertRaises(RuntimeError) as context:
+                            bootstrap.should_use_project_venv(
+                                root,
+                                platform_name="win32",
+                                executable=executable,
+                            )
+
+                    message = str(context.exception)
+                    self.assertIn("bundled Python", message)
+                    self.assertIn(str(bundled_python), message)
+                    self.assertIn(str(executable), message)
+
+    def test_packaged_windows_preserves_diagnostic_when_path_resolves_fail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "interface.json").write_text("{}", encoding="utf-8")
+            bundled_python = root / "python" / "python.exe"
+            executable = root / "system-python" / "python.exe"
+            original_resolve = Path.resolve
+
+            def resolve_with_interpreter_failures(path, *args, **kwargs):
+                if path == bundled_python:
+                    raise OSError("bundled Python resolve failed")
+                if path == executable:
+                    raise RuntimeError("current executable resolve failed")
+                return original_resolve(path, *args, **kwargs)
+
+            with mock.patch.object(
+                Path,
+                "resolve",
+                autospec=True,
+                side_effect=resolve_with_interpreter_failures,
+            ):
+                with self.assertRaises(RuntimeError) as context:
+                    bootstrap.should_use_project_venv(
+                        root,
+                        platform_name="win32",
+                        executable=executable,
+                    )
+
+            message = str(context.exception)
+            self.assertIn("bundled Python", message)
+            self.assertIn(str(bundled_python), message)
+            self.assertIn(str(executable), message)
+
     def test_packaged_linux_uses_project_venv(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

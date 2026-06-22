@@ -2,6 +2,13 @@ import os
 import sys
 from pathlib import Path
 
+# Windows embeddable Python with a ._pth file does not add the script
+# directory automatically, so local modules must be visible before imports.
+_AGENT_DIR = Path(__file__).resolve().parent
+_AGENT_PATH = str(_AGENT_DIR)
+if _AGENT_PATH not in sys.path:
+    sys.path.insert(0, _AGENT_PATH)
+
 from bootstrap import ensure_venv_and_relaunch_if_needed
 from utils import logger
 

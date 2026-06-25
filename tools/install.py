@@ -117,9 +117,10 @@ def install_resource():
         interface = jsonc.load(f)
 
     interface["version"] = version
+    interface["agent"]["child_exec"] = "./python/python.exe"
     interface["agent"]["child_args"] = [
-    "-u",
-    "./agent/main.py",
+        "-u",
+        "./agent/main.py",
     ]
 
     with open(install_path / "interface.json", "w", encoding="utf-8") as f:

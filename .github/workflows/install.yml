@@ -16,6 +16,7 @@ on:
     paths:
       - ".github/workflows/install.yml"
       - "assets/**"
+      - "requirements.txt"
       - "**.py"
   pull_request:
     branches:
@@ -23,6 +24,7 @@ on:
     paths:
       - ".github/workflows/install.yml"
       - "assets/**"
+      - "requirements.txt"
       - "**.py"
   workflow_dispatch:
 
@@ -138,9 +140,20 @@ jobs:
           python ./install.py ${{ needs.meta.outputs.tag }} ${{ matrix.os }} ${{ matrix.arch }}
           cd ..
 
+      - name: Setup embedded Python
+        shell: bash
+        run: |
+          python tools/ci/setup_embed_python.py --install-dir install
+
+      - name: Download Python wheels
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python tools/ci/download_python_deps.py --requirements requirements.txt --dest install/deps --target install/python/Lib/site-packages
+
       - uses: actions/upload-artifact@v4
         with:
-          name: MaaXXX-${{ matrix.os }}-${{ matrix.arch }}
+          name: MAA-ZMXY-${{ matrix.os }}-${{ matrix.arch }}
           path: "install"
           retention-days: 7
 

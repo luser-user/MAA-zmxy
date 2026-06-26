@@ -29,6 +29,12 @@ os_name = sys.argv[2]
 arch = sys.argv[3]
 
 
+def ignore_wrong_resource_model(src, names):
+    if Path(src).resolve() == (working_dir / "assets" / "resource").resolve():
+        return {"model"} if "model" in names else set()
+    return set()
+
+
 def get_dotnet_platform_tag():
     """自动检测当前平台并返回对应的dotnet平台标签"""
     if os_name == "win" and arch == "x86_64":
@@ -103,9 +109,14 @@ def install_resource():
 
     configure_ocr_model()
 
+    wrong_model_dir = install_path / "resource" / "model"
+    if wrong_model_dir.exists():
+        shutil.rmtree(wrong_model_dir)
+
     shutil.copytree(
         working_dir / "assets" / "resource",
         install_path / "resource",
+        ignore=ignore_wrong_resource_model,
         dirs_exist_ok=True,
     )
     shutil.copy2(

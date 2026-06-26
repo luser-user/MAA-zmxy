@@ -448,6 +448,7 @@ deps/tools/*
 build
 install
 .worktrees/
+M9A-win-*/
 
 # Tools
 tools/ImageCropper/**/*.png

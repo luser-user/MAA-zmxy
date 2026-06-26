@@ -2,14 +2,19 @@ import os
 import sys
 from pathlib import Path
 
-# Windows embeddable Python with a ._pth file does not add the script
-# directory automatically, so local modules must be visible before imports.
 _AGENT_DIR = Path(__file__).resolve().parent
 _AGENT_PATH = str(_AGENT_DIR)
 if _AGENT_PATH not in sys.path:
     sys.path.insert(0, _AGENT_PATH)
 
-from bootstrap import ensure_venv_and_relaunch_if_needed
+from agent_runtime import run_agent
+from bootstrap import (
+    check_and_install_dependencies,
+    configure_initial_runtime_paths,
+    ensure_venv_and_relaunch_if_needed,
+    is_dev_mode,
+    switch_to_dev_work_root,
+)
 from utils import logger
 
 
@@ -36,45 +41,19 @@ def _configure_project_root() -> tuple[Path, Path]:
     return current_file, project_root
 
 
-def _print_usage() -> None:
-    print("Usage: python agent/main.py <socket_id>")
-    print("socket_id is provided by MaaFramework AgentIdentifier.")
-
-
 def main() -> int:
     _configure_stdio()
     current_file, project_root = _configure_project_root()
+    configure_initial_runtime_paths(project_root)
 
-    if len(sys.argv) < 2:
-        _print_usage()
-        return 1
+    dev_mode = is_dev_mode()
+    logger.debug(f"dev_mode={dev_mode}")
+    if dev_mode:
+        ensure_venv_and_relaunch_if_needed(project_root, current_file)
+        switch_to_dev_work_root(project_root)
 
-    ensure_venv_and_relaunch_if_needed(project_root, current_file)
-
-    from maa.agent.agent_server import AgentServer
-    from maa.tasker import Tasker
-    from maa.toolkit import Toolkit
-
-    import custom
-
-    Toolkit.init_option("./")
-    custom.register_all()
-    Tasker.set_log_dir("./debug")
-
-    socket_id = sys.argv[-1]
-    print(f"Using socket_id: {socket_id}")
-    logger.info("Starting AgentServer")
-
-    started = False
-    try:
-        AgentServer.start_up(socket_id)
-        started = True
-        AgentServer.join()
-        return 0
-    finally:
-        if started:
-            AgentServer.shut_down()
-            logger.info("AgentServer shut down")
+    check_and_install_dependencies()
+    return run_agent(project_root_dir=str(project_root), is_dev_mode=dev_mode)
 
 
 if __name__ == "__main__":

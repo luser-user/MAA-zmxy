@@ -3,6 +3,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+RUNTIME_PACKAGES = [
+    # The Windows embeddable Python distribution does not include pip/ensurepip.
+    "pip",
+    # Loguru imports this module on Windows, but pip evaluates the marker on the
+    # Linux CI host when installing with --platform win_amd64.
+    "win32-setctime",
+]
+
 
 def download_python_deps(
     requirements: Path,
@@ -33,6 +41,7 @@ def download_python_deps(
         "cp",
         "--abi",
         f"cp{python_version}",
+        *RUNTIME_PACKAGES,
     ]
     print("Running:", " ".join(cmd))
     subprocess.run(cmd, check=True)
@@ -60,6 +69,7 @@ def download_python_deps(
         "cp",
         "--abi",
         f"cp{python_version}",
+        *RUNTIME_PACKAGES,
     ]
     print("Running:", " ".join(install_cmd))
     subprocess.run(install_cmd, check=True)

@@ -151,6 +151,11 @@ jobs:
           python -m pip install --upgrade pip
           python tools/ci/download_python_deps.py --requirements requirements.txt --dest install/deps --target install/python/Lib/site-packages
 
+      - name: Verify embedded Python package
+        shell: bash
+        run: |
+          python tools/ci/verify_embed_python.py --install-dir install
+
       - uses: actions/upload-artifact@v4
         with:
           name: MAA-ZMXY-${{ matrix.os }}-${{ matrix.arch }}

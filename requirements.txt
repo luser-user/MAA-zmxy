@@ -3,3 +3,4 @@ loguru
 pillow
 pytz
 requests
+win32-setctime; sys_platform == "win32"
